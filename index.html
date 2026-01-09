@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>나와 어울리는 티니핑 찾기! 💖</title>
+    <meta name="description" content="이름을 입력하면 나와 가장 잘 어울리는 캐치티니핑 친구를 찾아줘요!">
+    <meta property="og:title" content="나와 어울리는 티니핑 찾기! 💖">
+    <meta property="og:description" content="이름만 입력하면 나와 어울리는 티니핑 친구와 우정 이야기를 만나보세요!">
+    <meta property="og:image" content="teenieping-hero.png">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Nanum Gothic', sans-serif;
+            background: linear-gradient(135deg, #FFE5F1 0%, #FFDEE9 25%, #E5D9FF 50%, #C8E6FF 75%, #FFE5F1 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            animation: sparkleAnimation 2s infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes sparkleAnimation {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 40px;
+            padding: 50px;
+            max-width: 700px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.3);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            border: 5px solid #FFB6E1;
+        }
+        
+        .hero-image {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            border-radius: 30px;
+            margin: 20px auto;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.3);
+            border: 4px solid #FFB6E1;
+        }
+        
+        h1 {
+            color: #FF69B4;
+            font-size: 42px;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 0px #FFE5F1;
+            font-weight: 800;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .subtitle {
+            color: #9370DB;
+            font-size: 22px;
+            margin-bottom: 35px;
+            font-weight: 700;
+        }
+        
+        .emoji-decoration {
+            font-size: 36px;
+            margin: 15px 0;
+        }
+        
+        .input-group {
+            margin: 30px 0;
+        }
+        
+        label {
+            display: block;
+            font-size: 24px;
+            color: #FF1493;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 20px;
+            font-size: 22px;
+            border: 4px solid #FFB6E1;
+            border-radius: 20px;
+            text-align: center;
+            background: #FFF5FA;
+            color: #FF69B4;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+        
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #FF69B4;
+            box-shadow: 0 0 20px rgba(255, 105, 180, 0.4);
+            transform: scale(1.02);
+        }
+        
+        .button {
+            background: linear-gradient(135deg, #FF69B4, #FF1493);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            font-size: 26px;
+            font-weight: 800;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 25px;
+            box-shadow: 0 10px 30px rgba(255, 20, 147, 0.4);
+            transition: all 0.3s;
+        }
+        
+        .button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 20, 147, 0.6);
+        }
+        
+        .button:active {
+            transform: translateY(-2px);
+        }
+        
+        .loading {
+            display: none;
+            margin: 30px auto;
+        }
+        
+        .loading.active {
+            display: block;
+        }
+        
+        .loading-text {
+            font-size: 24px;
+            color: #FF69B4;
+            font-weight: 700;
+            margin-top: 15px;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .result {
+            display: none;
+            margin-top: 40px;
+            animation: fadeInUp 0.8s;
+        }
+        
+        .result.active {
+            display: block;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .teenieping-card {
+            background: linear-gradient(135deg, #FFF5FA, #FFE5F1);
+            border: 5px solid #FFB6E1;
+            border-radius: 30px;
+            padding: 35px;
+            margin: 25px 0;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.2);
+        }
+        
+        .teenieping-image-container {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            animation: floatAnimation 3s ease-in-out infinite;
+        }
+        
+        @keyframes floatAnimation {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .teenieping-avatar {
+            font-size: 120px;
+            position: relative;
+            z-index: 2;
+            animation: wiggle 2s ease-in-out infinite;
+        }
+        
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+        
+        .teenieping-name {
+            font-size: 48px;
+            color: #FF1493;
+            margin-bottom: 15px;
+            font-weight: 800;
+            text-shadow: 2px 2px 0px #FFE5F1;
+        }
+        
+        .teenieping-type {
+            font-size: 22px;
+            color: #9370DB;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .teenieping-description {
+            font-size: 20px;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            text-align: left;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+        }
+        
+        .story-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 25px;
+            text-align: left;
+            border: 3px solid #FFE5F1;
+        }
+        
+        .story-title {
+            font-size: 28px;
+            color: #FF69B4;
+            margin-bottom: 20px;
+            font-weight: 800;
+            text-align: center;
+        }
+        
+        .story-content {
+            font-size: 19px;
+            color: #555;
+            line-height: 2;
+            white-space: pre-line;
+        }
+        
+        .retry-button {
+            background: linear-gradient(135deg, #9370DB, #8A2BE2);
+            margin-top: 25px;
+        }
+        
+        .voice-button {
+            background: linear-gradient(135deg, #FF69B4, #FF1493);
+            margin-top: 15px;
+        }
+        
+        .voice-button.playing {
+            background: linear-gradient(135deg, #DC143C, #8B0000);
+            animation: buttonPulse 1s infinite;
+        }
+        
+        @keyframes buttonPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        
+        .voice-button .speaker-icon {
+            display: inline-block;
+            font-size: 28px;
+        }
+        
+        .share-button {
+            background: linear-gradient(135deg, #32CD32, #228B22);
+            margin-top: 15px;
+        }
+        
+        .hearts {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            font-size: 30px;
+            margin: 20px 0;
+            animation: heartBeat 1.5s infinite;
+        }
+        
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .footer {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 3px solid #FFE5F1;
+            text-align: center;
+        }
+        
+        .footer-text {
+            color: #9370DB;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .footer-link {
+            color: #FF69B4;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 18px;
+            transition: all 0.3s;
+        }
+        
+        .footer-link:hover {
+            color: #FF1493;
+            transform: scale(1.1);
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 32px;
+            }
+            
+            .subtitle {
+                font-size: 18px;
+            }
+            
+            .hero-image {
+                max-width: 100%;
+            }
+            
+            input[type="text"] {
+                font-size: 18px;
+                padding: 15px;
+            }
+            
+            .button {
+                font-size: 20px;
+                padding: 15px 35px;
+            }
+            
+            .teenieping-name {
+                font-size: 36px;
+            }
+            
+            .teenieping-image-container {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .teenieping-avatar {
+                font-size: 90px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>나와 어울리는 티니핑 찾기! 💖</h1>
+        <img src="teenieping-hero.png" alt="캐치티니핑" class="hero-image">
+        <div class="emoji-decoration">✨🎀🌟💕🦄✨</div>
+        <p class="subtitle">이름을 입력하면 나와 가장 잘 어울리는<br>티니핑 친구를 찾아줄게요!</p>
+        
+        <div class="input-group">
+            <label for="nameInput">내 이름은? 😊</label>
+            <input type="text" id="nameInput" placeholder="이름을 입력해주세요" maxlength="20">
+        </div>
+        
+        <button class="button" onclick="findTeenieping()">
+            티니핑 친구 찾기! 🎀
+        </button>
+        
+        <div class="loading" id="loading">
+            <div class="emoji-decoration">🔮✨🌈</div>
+            <div class="loading-text">티니핑을 찾고 있어요...</div>
+        </div>
+        
+        <div class="result" id="result">
+            <div class="hearts">💕💖💗💕💖</div>
+            <div class="teenieping-card">
+                <div class="teenieping-image-container" id="teeniepiengImageContainer">
+                    <div class="teenieping-avatar" id="teeniepiengAvatar"></div>
+                </div>
+                <div class="teenieping-name" id="teeniepiengName"></div>
+                <div class="teenieping-type" id="teeniepiengType"></div>
+                <div class="teenieping-description" id="teeniepiengDescription"></div>
+            </div>
+            
+            <div class="story-section">
+                <div class="story-title">🌟 우정 이야기 🌟</div>
+                <div class="story-content" id="storyContent"></div>
+            </div>
+            
+            <button class="button voice-button" id="voiceButton" onclick="toggleVoice()">
+                <span class="speaker-icon">🔊</span> 소리로 듣기!
+            </button>
+            
+            <button class="button retry-button" onclick="resetPage()">
+                다시 찾기! 🔄
+            </button>
+            
+            <button class="button share-button" onclick="shareResult()">
+                친구에게 공유하기! 📱
+            </button>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-text">💖 Made with Love 💖</div>
+            <div class="footer-links">
+                <a href="#" class="footer-link" onclick="showAllTeenieping(); return false;">티니핑 도감 보기 📚</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 티니핑 데이터베이스
+        const teeniepiengData = {
+            '하츄핑': {
+                emoji: '💖',
+                color: 'linear-gradient(135deg, #FFB6E1, #FF69B4)',
+                type: '사랑',
+                description: '하츄핑은 사랑의 마음을 가진 로열 티니핑이에요! 친구들을 아끼고 사랑하는 마음이 가득한 티니핑이랍니다. 언제나 따뜻한 하트로 친구들을 응원해요!',
+                storyTemplates: [
+                    '{name}가 하모니 마을을 걷고 있을 때, 하츄핑이 반짝반짝 빛나며 나타났어요! "안녕, {name}! 너의 마음이 너무 따뜻해서 내가 찾아왔어!" 하츄핑은 {name}의 손을 잡고 말했어요. "우리 함께 친구들에게 사랑을 나눠줄래?" 그날부터 {name}와 하츄핑은 최고의 친구가 되었답니다!',
+                    '이모션 왕국에서 날아온 하츄핑이 {name}를 발견했어요! "{name}! 너처럼 사랑스러운 친구를 찾고 있었어!" 하츄핑은 기쁘게 날아다니며 말했어요. 함께 놀면서 {name}와 하츄핑은 서로에게 특별한 친구가 되었답니다.'
+                ]
+            },
+            '차차핑': {
+                emoji: '🌟',
+                color: 'linear-gradient(135deg, #FFE066, #FFD700)',
+                type: '희망',
+                description: '차차핑은 희망의 빛을 가진 로열 티니핑이에요! 어려운 일이 있어도 항상 긍정적으로 생각하고, 친구들에게 용기를 주는 밝은 티니핑이랍니다.',
+                storyTemplates: [
+                    '{name}가 힘든 하루를 보내고 있을 때, 차차핑이 반짝이며 나타났어요! "괜찮아, {name}! 힘든 일이 있어도 우리 함께라면 이겨낼 수 있어!" 차차핑의 밝은 에너지가 {name}에게 전해졌어요. 그날부터 {name}와 차차핑은 서로에게 희망이 되어주는 친구가 되었답니다!',
+                    '하모니 마을에서 차차핑이 {name}를 만났어요! "{name}, 너의 밝은 마음이 나처럼 빛나고 있어!" 차차핑은 기쁘게 날아다니며 {name}에게 희망의 별을 선물했어요. 둘은 금새 최고의 친구가 되었답니다!'
+                ]
+            },
+            '라라핑': {
+                emoji: '🦁',
+                color: 'linear-gradient(135deg, #FFB366, #FF8C00)',
+                type: '용기',
+                description: '라라핑은 용기의 마음을 가진 로열 티니핑이에요! 무서운 일이 있어도 당당하게 맞서고, 친구들에게 용기를 주는 멋진 티니핑이랍니다.',
+                storyTemplates: [
+                    '{name}가 새로운 도전 앞에서 망설이고 있을 때, 라라핑이 씩씩하게 나타났어요! "걱정마, {name}! 나와 함께라면 뭐든지 할 수 있어!" 라라핑의 용기가 {name}에게 전해졌어요. {name}와 라라핑은 함께 어떤 어려움도 이겨내는 용감한 친구가 되었답니다!',
+                    '이모션 왕국에서 라라핑이 {name}를 발견했어요! "{name}, 너의 용감한 마음이 느껴져! 우리 함께 모험을 떠나자!" 라라핑과 {name}는 그날부터 용기를 나누는 최고의 친구가 되었답니다!'
+                ]
+            },
+            '바로핑': {
+                emoji: '💙',
+                color: 'linear-gradient(135deg, #87CEEB, #4169E1)',
+                type: '정직',
+                description: '바로핑은 정직의 마음을 가진 로열 티니핑이에요! 언제나 진실되고 솔직하게 행동하며, 친구들에게 올바른 길을 알려주는 티니핑이랍니다.',
+                storyTemplates: [
+                    '{name}가 고민하고 있을 때, 바로핑이 다가왔어요! "{name} 공주님, 항상 정직하게 행동하는 것이 가장 중요해요!" 바로핑의 조언에 {name}는 용기를 얻었어요. 둘은 서로를 믿고 의지하는 친구가 되었답니다!',
+                    '하모니 마을에서 바로핑이 {name}를 만났어요! "{name} 공주님, 너의 정직한 마음이 너무 아름다워요!" 바로핑은 공손하게 인사하며 {name}와 친구가 되었답니다.'
+                ]
+            },
+            '아자핑': {
+                emoji: '🔥',
+                color: 'linear-gradient(135deg, #FF6B6B, #FF4500)',
+                type: '인내',
+                description: '아자핑은 인내의 마음을 가진 로열 티니핑이에요! 힘든 일이 있어도 포기하지 않고 끝까지 노력하는 열정적인 티니핑이랍니다.',
+                storyTemplates: [
+                    '{name}가 어려운 일에 도전하고 있을 때, 아자핑이 열정적으로 나타났어요! "아자아자 파이팅, {name}! 포기하지 말고 계속 도전해봐!" 아자핑의 응원에 힘을 얻은 {name}는 끝까지 노력했어요. 둘은 서로를 응원하는 친구가 되었답니다!',
+                    '이모션 왕국에서 아자핑이 {name}를 발견했어요! "{name}, 너의 끈기있는 모습이 너무 멋져! 우리 함께 파이팅!" 아자핑과 {name}는 서로에게 힘이 되는 친구가 되었답니다!'
+                ]
+            },
+            '믿어핑': {
+                emoji: '✨',
+                color: 'linear-gradient(135deg, #E6E6FA, #9370DB)',
+                type: '믿음',
+                description: '믿어핑은 믿음의 마음을 가진 로열 티니핑이에요! 친구들을 신뢰하고 응원하며, 서로를 믿는 것의 중요함을 알려주는 티니핑이랍니다.',
+                storyTemplates: [
+                    '{name}가 친구들과 함께 놀고 있을 때, 믿어핑이 반짝이며 나타났어요! "{name}, 너는 친구들을 믿고 의지하는 마음이 아름다워!" 믿어핑의 말에 {name}는 친구들이 더욱 소중하게 느껴졌어요. 그날부터 {name}와 믿어핑은 서로를 믿는 친구가 되었답니다!',
+                    '하모니 마을에서 믿어핑이 {name}를 만났어요! "{name}, 너의 믿음직한 마음이 빛나고 있어!" 믿어핑과 {name}는 서로를 신뢰하는 최고의 친구가 되었답니다!'
+                ]
+            },
+            '부끄핑': {
+                emoji: '😊',
+                color: 'linear-gradient(135deg, #FFB6C1, #FF69B4)',
+                type: '부끄러움',
+                description: '부끄핑은 수줍음이 많은 귀여운 티니핑이에요! 얼굴을 빨갛게 물들이며 부끄러워하지만, 친구들을 정말 좋아하는 따뜻한 마음을 가졌답니다.',
+                storyTemplates: [
+                    '{name}가 새 친구를 만났을 때, 부끄핑도 살짝 얼굴을 내밀었어요! "으으... {name}, 나... 나도 친구하고 싶어..." 부끄핑은 얼굴을 붉히며 말했어요. {name}가 환하게 웃으며 손을 내밀자, 부끄핑은 기쁘게 친구가 되었답니다!',
+                    '하모니 마을에서 부끄핑이 {name}를 몰래 지켜보고 있었어요! "으아, {name}랑 친구하고 싶은데... 부끄러워..." {name}가 먼저 다가가 인사하자, 부끄핑은 수줍게 웃으며 친구가 되었답니다!'
+                ]
+            },
+            '조아핑': {
+                emoji: '😍',
+                color: 'linear-gradient(135deg, #FFE5CC, #FFD4B3)',
+                type: '좋아함',
+                description: '조아핑은 모든 것을 좋아하는 긍정적인 티니핑이에요! "조아조아!" 하며 행복해하고, 친구들과 함께하는 모든 순간을 즐기는 사랑스러운 티니핑이랍니다.',
+                storyTemplates: [
+                    '{name}가 새로운 놀이를 시작하려 할 때, 조아핑이 신나게 날아왔어요! "조아조아! {name}랑 노는 거 너무 조아! 같이 놀자!" 조아핑의 즐거운 에너지에 {name}도 덩달아 신이 났어요. 둘은 매일 즐겁게 노는 친구가 되었답니다!',
+                    '이모션 왕국에서 조아핑이 {name}를 보자마자 "조아!" 하고 외쳤어요! "{name} 조아! 친구하자!" 조아핑의 솔직한 마음에 {name}도 웃음이 나왔어요. 둘은 금세 친한 친구가 되었답니다!'
+                ]
+            },
+            '방글핑': {
+                emoji: '😄',
+                color: 'linear-gradient(135deg, #FFFACD, #FFD700)',
+                type: '웃음',
+                description: '방글핑은 항상 웃음을 가득 가진 밝은 티니핑이에요! 친구들을 웃게 만들고, 슬픈 일이 있어도 웃음으로 극복하게 도와주는 행복한 티니핑이랍니다.',
+                storyTemplates: [
+                    '{name}가 기분이 좋지 않을 때, 방글핑이 껄껄 웃으며 나타났어요! "에헤헤! {name}, 나랑 같이 웃자! 웃으면 기분이 좋아져!" 방글핑의 재미있는 이야기에 {name}는 어느새 웃고 있었어요. 둘은 함께 웃는 즐거운 친구가 되었답니다!',
+                    '하모니 마을에서 방글핑이 {name}에게 다가왔어요! "히히히! {name}, 우리 재미있는 일 많이 하자!" 방글핑의 밝은 웃음에 {name}도 기분이 좋아졌어요. 둘은 항상 웃으며 노는 친구가 되었답니다!'
+                ]
+            },
+            '토닥핑': {
+                emoji: '🤗',
+                color: 'linear-gradient(135deg, #FFE5B4, #FFDAB9)',
+                type: '위로',
+                description: '토닥핑은 친구들을 위로해주는 따뜻한 티니핑이에요! 슬프거나 힘든 일이 있을 때 다가와서 "토닥토닥" 해주며 마음을 편안하게 해주는 다정한 티니핑이랍니다.',
+                storyTemplates: [
+                    '{name}가 슬픈 일이 있어서 울고 있을 때, 토닥핑이 조용히 다가왔어요. "토닥토닥... {name}, 괜찮아. 내가 여기 있어." 토닥핑은 {name}를 부드럽게 안아주었어요. {name}는 토닥핑의 따뜻함에 마음이 편안해졌답니다. 둘은 서로를 위로하는 소중한 친구가 되었어요!',
+                    '이모션 왕국에서 토닥핑이 {name}의 눈물을 보았어요. "토닥토닥, {name}. 울지 마. 내가 옆에 있을게." 토닥핑의 부드러운 손길에 {name}는 다시 웃을 수 있었답니다!'
+                ]
+            },
+            '힘내핑': {
+                emoji: '💪',
+                color: 'linear-gradient(135deg, #FF8C69, #FF6347)',
+                type: '격려',
+                description: '힘내핑은 친구들을 응원하는 열정적인 티니핑이에요! "힘내힘내!" 하며 친구들에게 용기를 주고, 포기하지 않도록 격려해주는 든든한 티니핑이랍니다.',
+                storyTemplates: [
+                    '{name}가 어려운 일에 도전하려 할 때, 힘내핑이 불꽃처럼 나타났어요! "힘내힘내! {name}, 너는 할 수 있어! 파이팅!" 힘내핑의 열정적인 응원에 {name}는 용기를 얻었어요. 둘은 서로를 응원하는 최고의 친구가 되었답니다!',
+                    '하모니 마을에서 힘내핑이 {name}를 발견했어요! "{name}! 오늘도 힘내! 우리 함께 파이팅!" 힘내핑의 격려에 {name}는 힘이 솟았답니다. 둘은 서로에게 힘이 되는 친구가 되었어요!'
+                ]
+            },
+            '화나핑': {
+                emoji: '😤',
+                color: 'linear-gradient(135deg, #FF6B6B, #DC143C)',
+                type: '화남',
+                description: '화나핑은 화가 날 때 나타나는 티니핑이에요! 부글부글 화가 나지만, 친구들과 함께 화난 감정을 잘 표현하고 해소하는 법을 배우는 솔직한 티니핑이랍니다.',
+                storyTemplates: [
+                    '{name}가 억울한 일이 있어서 화가 났을 때, 화나핑이 나타났어요! "부글부글! {name}, 화나는 건 당연해! 하지만 함께 해결해보자!" 화나핑과 {name}는 함께 화를 풀고, 기분을 나아지게 하는 방법을 찾았답니다!',
+                    '하모니 마을에서 화나핑이 {name}의 화난 마음을 느꼈어요! "{name}, 나도 화가 나! 우리 같이 화를 풀자!" 화나핑과 {name}는 서로의 감정을 이해하는 친구가 되었답니다!'
+                ]
+            },
+            '무셔핑': {
+                emoji: '😰',
+                color: 'linear-gradient(135deg, #B8B8FF, #9370DB)',
+                type: '두려움',
+                description: '무셔핑은 무서운 일이 있을 때 나타나는 티니핑이에요! 떨떨떨... 무섭지만, 친구들과 함께라면 두려움을 이겨낼 수 있다는 것을 알려주는 용감한 티니핑이랍니다.',
+                storyTemplates: [
+                    '{name}가 어두운 밤에 무서워하고 있을 때, 무셔핑이 떨며 나타났어요! "떨떨떨... {name}, 나도 무서워... 하지만 우리 함께 있으면 괜찮을 거야!" 무셔핑과 {name}는 손을 꼭 잡고 두려움을 이겨냈답니다!',
+                    '이모션 왕국에서 무셔핑이 {name}를 만났어요! "{name}, 무서울 때는 친구랑 함께 있으면 돼!" 무셔핑과 {name}는 서로를 지켜주는 용감한 친구가 되었답니다!'
+                ]
+            },
+            '시러핑': {
+                emoji: '🙅',
+                color: 'linear-gradient(135deg, #B0E57C, #90EE90)',
+                type: '거절',
+                description: '시러핑은 "시러시러!" 하며 싫은 것을 솔직하게 표현하는 티니핑이에요! 자신의 의견을 당당하게 말하고, 거절하는 것도 괜찮다는 것을 알려주는 솔직한 티니핑이랍니다.',
+                storyTemplates: [
+                    '{name}가 하기 싫은 일을 하려고 할 때, 시러핑이 나타났어요! "시러시러! {name}, 하기 싫으면 싫다고 말해도 돼!" 시러핑의 용기에 {name}도 자신의 감정을 솔직하게 표현할 수 있게 되었답니다!',
+                    '하모니 마을에서 시러핑이 {name}에게 말했어요! "{name}, 싫은 건 싫다고 말하는 게 중요해!" 시러핑과 {name}는 서로의 의견을 존중하는 친구가 되었답니다!'
+                ]
+            },
+            '아휴핑': {
+                emoji: '😩',
+                color: 'linear-gradient(135deg, #D3D3D3, #A9A9A9)',
+                type: '짜증',
+                description: '아휴핑은 "아휴..." 하며 짜증날 때 나타나는 티니핑이에요! 답답하고 짜증나는 일이 있어도, 친구들과 함께 기분을 풀고 다시 웃을 수 있게 도와주는 티니핑이랍니다.',
+                storyTemplates: [
+                    '{name}가 일이 잘 안 풀려서 짜증이 났을 때, 아휴핑이 나타났어요! "아휴... {name}, 나도 짜증나! 하지만 우리 잠시 쉬면서 기분 풀자!" 아휴핑과 {name}는 함께 쉬면서 다시 웃을 수 있게 되었답니다!',
+                    '이모션 왕국에서 아휴핑이 {name}의 짜증난 마음을 느꼈어요! "아휴, {name}도 짜증나는구나. 괜찮아, 그럴 수 있어!" 아휴핑과 {name}는 서로의 감정을 이해하는 친구가 되었답니다!'
+                ]
+            },
+            '삐짐핑': {
+                emoji: '😠',
+                color: 'linear-gradient(135deg, #FFB6C1, #FF1493)',
+                type: '삐짐',
+                description: '삐짐핑은 "흥!" 하며 삐져버리는 티니핑이에요! 토라지고 샐쭉해하지만, 친구들과 대화하며 마음을 풀고 화해하는 법을 배우는 귀여운 티니핑이랍니다.',
+                storyTemplates: [
+                    '{name}가 친구와 작은 다툼이 있었을 때, 삐짐핑이 "흥!" 하며 나타났어요! "{name}, 나도 삐졌어! 하지만... 친구랑 이야기하면 금방 풀려!" 삐짐핑과 {name}는 함께 화해하는 법을 배웠답니다!',
+                    '하모니 마을에서 삐짐핑이 {name}를 만났어요! "흥! {name}, 삐지는 건 괜찮아. 하지만 금방 풀어야 해!" 삐짐핑과 {name}는 서로를 이해하는 친구가 되었답니다!'
+                ]
+            },
+            '얌얨핑': {
+                emoji: '🍰',
+                color: 'linear-gradient(135deg, #FFE4E1, #FFB6C1)',
+                type: '배고픔',
+                description: '얌얨핑은 맛있는 음식을 좋아하는 티니핑이에요! "얌얨!" 하며 맛있게 먹고, 친구들과 함께 음식을 나눠먹는 즐거움을 알려주는 귀여운 티니핑이랍니다.',
+                storyTemplates: [
+                    '{name}가 맛있는 간식을 먹고 있을 때, 얌얨핑이 쪼르르 다가왔어요! "얌얨! {name}, 맛있겠다! 나도 같이 먹을래?" 얌얨핑의 귀여운 모습에 {name}는 웃으며 간식을 나눠주었답니다. 둘은 맛있는 음식을 함께 먹는 친구가 되었어요!',
+                    '하모니 마을에서 얌얨핑이 {name}를 발견했어요! "얌얨! {name}, 우리 같이 맛있는 거 먹으러 가자!" 얌얨핑과 {name}는 함께 음식을 즐기는 친구가 되었답니다!'
+                ]
+            },
+            '빨리핑': {
+                emoji: '⚡',
+                color: 'linear-gradient(135deg, #87CEFA, #1E90FF)',
+                type: '조급함',
+                description: '빨리핑은 "빨리빨리!" 하며 서두르는 티니핑이에요! 뭐든지 빠르게 하고 싶어하지만, 가끔은 천천히 하는 것도 좋다는 것을 배우는 활동적인 티니핑이랍니다.',
+                storyTemplates: [
+                    '{name}가 친구들을 기다리고 있을 때, 빨리핑이 쌩하고 날아왔어요! "빨리빨리! {name}, 우리 빨리 가자!" 빨리핑의 재촉에 {name}도 웃음이 나왔어요. 하지만 둘은 함께 천천히 즐기는 것도 좋다는 것을 배웠답니다!',
+                    '이모션 왕국에서 빨리핑이 {name}를 만났어요! "{name}! 빨리 가자! 재미있는 거 많이 해!" 빨리핑과 {name}는 활기차게 노는 친구가 되었답니다!'
+                ]
+            },
+            '뜨거핑': {
+                emoji: '🔥',
+                color: 'linear-gradient(135deg, #FF6347, #FF4500)',
+                type: '철저함',
+                description: '뜨거핑은 뜨거운 것을 꺼버리는 안전을 지키는 티니핑이에요! 철저하게 확인하고, 위험한 일이 없도록 도와주는 책임감 있는 티니핑이랍니다.',
+                storyTemplates: [
+                    '{name}가 요리를 하고 있을 때, 뜨거핑이 나타났어요! "뜨거워! {name}, 조심해야 해!" 뜨거핑은 철저하게 확인하며 {name}를 안전하게 지켜주었답니다. 둘은 서로를 보호하는 친구가 되었어요!',
+                    '하모니 마을에서 뜨거핑이 {name}를 만났어요! "{name}, 위험한 건 항상 조심해야 해!" 뜨거핑의 철저함에 {name}도 안전의 중요성을 배웠답니다!'
+                ]
+            },
+            '삐뽀핑': {
+                emoji: '🚑',
+                color: 'linear-gradient(135deg, #98FB98, #00FA9A)',
+                type: '돌봄',
+                description: '삐뽀핑은 아픈 친구들을 돌봐주는 티니핑이에요! "삐뽀삐뽀!" 하며 달려와서 친구들을 보살피고, 건강하게 회복할 수 있도록 도와주는 다정한 티니핑이랍니다.',
+                storyTemplates: [
+                    '{name}가 다쳐서 아플 때, 삐뽀핑이 급하게 달려왔어요! "삐뽀삐뽀! {name}, 괜찮아? 내가 돌봐줄게!" 삐뽀핑은 정성껏 {name}를 돌봐주었답니다. {name}는 삐뽀핑 덕분에 금방 나았어요!',
+                    '하모니 마을에서 삐뽀핑이 {name}를 발견했어요! "{name}, 아프지 않아? 내가 항상 챙겨줄게!" 삐뽀핑과 {name}는 서로를 돌보는 친구가 되었답니다!'
+                ]
+            },
+            '홀로핑': {
+                emoji: '🌙',
+                color: 'linear-gradient(135deg, #E6E6FA, #DDA0DD)',
+                type: '혼자',
+                description: '홀로핑은 혼자 있는 시간을 좋아하는 티니핑이에요! 조용히 생각하고, 자신만의 시간을 즐기지만, 친구들도 소중하게 생각하는 사려깊은 티니핑이랍니다.',
+                storyTemplates: [
+                    '{name}가 조용히 책을 읽고 있을 때, 홀로핑이 살며시 다가왔어요. "{name}, 혼자만의 시간도 소중해. 하지만 친구들과 함께하는 것도 좋아." 홀로핑의 말에 {name}는 고개를 끄덕였답니다. 둘은 서로의 시간을 존중하는 친구가 되었어요!',
+                    '이모션 왕국에서 홀로핑이 {name}를 만났어요! "{name}, 나는 혼자 있는 게 편해. 하지만 너랑은 함께 있고 싶어." 홀로핑과 {name}는 특별한 친구가 되었답니다!'
+                ]
+            },
+            '주르핑': {
+                emoji: '😢',
+                color: 'linear-gradient(135deg, #B0E0E6, #87CEEB)',
+                type: '슬픔',
+                description: '주르핑은 슬플 때 눈물을 흘리는 티니핑이에요! 눈물은 나쁜 게 아니고, 슬픈 감정을 표현하는 것도 괜찮다는 것을 알려주는 감성적인 티니핑이랍니다.',
+                storyTemplates: [
+                    '{name}가 슬픈 영화를 보고 있을 때, 주르핑도 함께 눈물을 흘렸어요. "주르르... {name}, 슬플 때는 울어도 돼. 눈물은 마음을 깨끗하게 해줘." 주르핑과 {name}는 함께 울고, 함께 위로받았답니다!',
+                    '하모니 마을에서 주르핑이 {name}의 눈물을 보았어요. "주르르... {name}, 괜찮아. 나도 슬퍼. 우리 함께 울자." 주르핑과 {name}는 서로의 감정을 나누는 친구가 되었답니다!'
+                ]
+            },
+            '싹싹핑': {
+                emoji: '✨',
+                color: 'linear-gradient(135deg, #E0FFFF, #B0E0E6)',
+                type: '깔끔함',
+                description: '싹싹핑은 깨끗하게 정리하는 것을 좋아하는 티니핑이에요! "싹싹!" 하며 주변을 깔끔하게 만들고, 정리정돈의 즐거움을 알려주는 깔끔한 티니핑이랍니다.',
+                storyTemplates: [
+                    '{name}가 방을 정리하고 있을 때, 싹싹핑이 반짝이며 나타났어요! "싹싹! {name}, 우리 같이 깨끗하게 만들자!" 싹싹핑과 함께 정리하니 방이 금세 깨끗해졌답니다. 둘은 깔끔함을 좋아하는 친구가 되었어요!',
+                    '하모니 마을에서 싹싹핑이 {name}를 만났어요! "{name}, 깨끗한 게 좋아? 나도! 우리 잘 맞는 친구야!" 싹싹핑과 {name}는 깔끔하게 노는 친구가 되었답니다!'
+                ]
+            },
+            '씽씽핑': {
+                emoji: '🏃',
+                color: 'linear-gradient(135deg, #FFE4B5, #FFB347)',
+                type: '활기',
+                description: '씽씽핑은 "씽씽!" 하며 빠르게 움직이는 활기찬 티니핑이에요! 에너지가 넘치고, 친구들과 함께 활발하게 노는 것을 좋아하는 활동적인 티니핑이랍니다.',
+                storyTemplates: [
+                    '{name}가 운동장에서 놀고 있을 때, 씽씽핑이 빠르게 달려왔어요! "씽씽! {name}, 우리 같이 뛰어놀자!" 씽씽핑의 활기찬 에너지에 {name}도 신나게 뛰어놀았답니다. 둘은 활발하게 노는 친구가 되었어요!',
+                    '이모션 왕국에서 씽씽핑이 {name}를 발견했어요! "{name}! 씽씽! 우리 빨리 놀러 가자!" 씽씽핑과 {name}는 에너지 넘치는 친구가 되었답니다!'
+                ]
+            },
+            '커핑': {
+                emoji: '🌱',
+                color: 'linear-gradient(135deg, #98FB98, #32CD32)',
+                type: '성장',
+                description: '커핑은 쑥쑥 자라나는 성장의 티니핑이에요! 매일매일 성장하고, 친구들과 함께 배우며 커가는 즐거움을 알려주는 희망찬 티니핑이랍니다.',
+                storyTemplates: [
+                    '{name}가 새로운 것을 배우고 있을 때, 커핑이 나타났어요! "와! {name}, 너 정말 많이 자랐구나! 나도 너와 함께 성장하고 싶어!" 커핑과 {name}는 함께 배우고 성장하는 친구가 되었답니다!',
+                    '하모니 마을에서 커핑이 {name}를 만났어요! "{name}, 우리 함께 쑥쑥 자라자! 매일 조금씩 성장하는 거야!" 커핑과 {name}는 서로를 응원하며 성장하는 친구가 되었답니다!'
+                ]
+            },
+            '푸딩핑': {
+                emoji: '🍮',
+                color: 'linear-gradient(135deg, #FFFACD, #F0E68C)',
+                type: '달콤함',
+                description: '푸딩핑은 푸딩처럼 달콤한 티니핑이에요! 부드럽고 달콤한 성격으로 친구들을 행복하게 만들고, 달콤한 순간들을 선물해주는 사랑스러운 티니핑이랍니다.',
+                storyTemplates: [
+                    '{name}가 디저트를 먹고 있을 때, 푸딩핑이 말랑말랑하게 나타났어요! "우와! {name}, 달콤한 거 좋아해? 나도! 우리 잘 맞는 친구야!" 푸딩핑과 {name}는 달콤한 시간을 함께 보내는 친구가 되었답니다!',
+                    '하모니 마을에서 푸딩핑이 {name}에게 다가왔어요! "{name}랑 있으면 마음이 달콤해져! 우리 친구하자!" 푸딩핑과 {name}는 달콤한 우정을 나누는 친구가 되었답니다!'
+                ]
+            },
+            '나그네핑': {
+                emoji: '🎒',
+                color: 'linear-gradient(135deg, #DEB887, #D2691E)',
+                type: '여행',
+                description: '나그네핑은 여행을 좋아하는 티니핑이에요! 새로운 곳을 탐험하고, 친구들과 함께 모험을 떠나며, 여행의 즐거움을 알려주는 자유로운 티니핑이랍니다.',
+                storyTemplates: [
+                    '{name}가 지도를 보고 있을 때, 나그네핑이 배낭을 메고 나타났어요! "{name}, 새로운 곳을 탐험하는 거야? 나도 같이 가고 싶어!" 나그네핑과 {name}는 함께 모험을 떠나는 친구가 되었답니다!',
+                    '이모션 왕국에서 나그네핑이 {name}를 만났어요! "{name}, 우리 함께 세상을 여행하자! 재미있는 일이 가득할 거야!" 나그네핑과 {name}는 모험을 함께하는 친구가 되었답니다!'
+                ]
+            },
+            '반짝핑': {
+                emoji: '⭐',
+                color: 'linear-gradient(135deg, #FFD700, #FFA500)',
+                type: '빛남',
+                description: '반짝핑은 반짝반짝 빛나는 티니핑이에요! 친구들의 장점을 발견하고, 모두가 특별하게 빛날 수 있도록 도와주는 밝은 티니핑이랍니다.',
+                storyTemplates: [
+                    '{name}가 자신감이 없어 보일 때, 반짝핑이 빛나며 나타났어요! "반짝반짝! {name}, 너는 정말 특별하게 빛나! 자신감을 가져!" 반짝핑의 말에 {name}는 자신감을 되찾았답니다. 둘은 서로를 빛나게 하는 친구가 되었어요!',
+                    '하모니 마을에서 반짝핑이 {name}를 발견했어요! "{name}! 너는 반짝반짝 빛나고 있어! 우리 함께 더 빛나자!" 반짝핑과 {name}는 서로를 응원하는 친구가 되었답니다!'
+                ]
+            },
+            '초롱핑': {
+                emoji: '✨',
+                color: 'linear-gradient(135deg, #FFE4E1, #FFB6C1)',
+                type: '귀여움',
+                description: '초롱핑은 초롱초롱한 눈망울을 가진 귀여운 티니핑이에요! 사랑스러운 모습으로 친구들을 미소짓게 만들고, 귀여움의 매력을 알려주는 티니핑이랍니다.',
+                storyTemplates: [
+                    '{name}가 거울을 보고 있을 때, 초롱핑이 초롱초롱한 눈으로 나타났어요! "초롱초롱! {name}, 너 정말 귀여워! 우리 함께 귀엽게 놀자!" 초롱핑의 사랑스러운 모습에 {name}도 미소가 지어졌답니다. 둘은 귀여운 친구가 되었어요!',
+                    '하모니 마을에서 초롱핑이 {name}를 만났어요! "{name}도 초롱초롱 귀엽구나! 우리 잘 어울려!" 초롱핑과 {name}는 서로를 귀여워하는 친구가 되었답니다!'
+                ]
+            },
+            '우주핑': {
+                emoji: '🌌',
+                color: 'linear-gradient(135deg, #483D8B, #191970)',
+                type: '우주',
+                description: '우주핑은 우주의 신비를 가진 티니핑이에요! 별과 행성을 좋아하고, 친구들과 함께 우주의 신비로운 세계를 탐험하는 것을 좋아하는 티니핑이랍니다.',
+                storyTemplates: [
+                    '{name}가 밤하늘의 별을 보고 있을 때, 우주핑이 반짝이며 나타났어요! "와! {name}, 너도 우주를 좋아해? 나와 함께 별들을 탐험하자!" 우주핑과 {name}는 함께 별을 보며 꿈을 꾸는 친구가 되었답니다!',
+                    '이모션 왕국에서 우주핑이 {name}를 발견했어요! "{name}, 우주는 정말 넓고 신비로워! 우리 함께 꿈을 키워가자!" 우주핑과 {name}는 꿈을 함께 키우는 친구가 되었답니다!'
+                ]
+            },
+            '별핑': {
+                emoji: '⭐',
+                color: 'linear-gradient(135deg, #FFD700, #FFE066)',
+                type: '별',
+                description: '별핑은 별처럼 빛나는 티니핑이에요! 친구들에게 희망과 꿈을 주고, 어두운 밤에도 밝게 빛나는 것처럼 항상 긍정적인 티니핑이랍니다.',
+                storyTemplates: [
+                    '{name}가 소원을 빌고 있을 때, 별핑이 반짝이며 나타났어요! "반짝! {name}의 소원이 이루어지길 바라! 나는 별핑, 너의 소원을 응원할게!" 별핑과 {name}는 서로의 꿈을 응원하는 친구가 되었답니다!',
+                    '하모니 마을에서 별핑이 {name}를 만났어요! "{name}! 너는 별처럼 빛나! 우리 함께 꿈을 이루자!" 별핑과 {name}는 서로의 꿈을 지켜주는 친구가 되었답니다!'
+                ]
+            }
+        };
+        
+        // 티니핑 풀
+        const teeniepiengPool = [
+            { name: '하츄핑', weight: 5 },
+            { name: '차차핑', weight: 5 },
+            { name: '라라핑', weight: 5 },
+            { name: '바로핑', weight: 5 },
+            { name: '아자핑', weight: 5 },
+            { name: '믿어핑', weight: 5 },
+            { name: '부끄핑', weight: 4 },
+            { name: '조아핑', weight: 4 },
+            { name: '방글핑', weight: 4 },
+            { name: '토닥핑', weight: 4 },
+            { name: '힘내핑', weight: 4 },
+            { name: '화나핑', weight: 3 },
+            { name: '무셔핑', weight: 3 },
+            { name: '시러핑', weight: 3 },
+            { name: '아휴핑', weight: 3 },
+            { name: '삐짐핑', weight: 3 },
+            { name: '얌얨핑', weight: 3 },
+            { name: '빨리핑', weight: 3 },
+            { name: '뜨거핑', weight: 3 },
+            { name: '삐뽀핑', weight: 3 },
+            { name: '홀로핑', weight: 3 },
+            { name: '주르핑', weight: 3 },
+            { name: '싹싹핑', weight: 3 },
+            { name: '씽씽핑', weight: 3 },
+            { name: '커핑', weight: 3 },
+            { name: '푸딩핑', weight: 3 },
+            { name: '나그네핑', weight: 3 },
+            { name: '반짝핑', weight: 3 },
+            { name: '초롱핑', weight: 3 },
+            { name: '우주핑', weight: 3 },
+            { name: '별핑', weight: 3 }
+        ];
+        
+        // TTS 관련 변수
+        let currentSpeech = null;
+        let isPlaying = false;
+        
+        // 반짝이 효과
+        function createSparkles() {
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const sparkle = document.createElement('div');
+                    sparkle.className = 'sparkle';
+                    sparkle.style.left = Math.random() * 100 + '%';
+                    sparkle.style.top = Math.random() * 100 + '%';
+                    sparkle.style.animationDelay = Math.random() * 2 + 's';
+                    document.body.appendChild(sparkle);
+                }, i * 100);
+            }
+        }
+        
+        createSparkles();
+        setInterval(createSparkles, 3000);
+        
+        // Enter 키 지원
+        document.getElementById('nameInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                findTeenieping();
+            }
+        });
+        
+        // 가중치 기반 랜덤 선택
+        function selectRandomTeenieping(name) {
+            let seed = Date.now();
+            for (let i = 0; i < name.length; i++) {
+                seed += name.charCodeAt(i) * (i + 1);
+            }
+            
+            const totalWeight = teeniepiengPool.reduce((sum, tp) => sum + tp.weight, 0);
+            let random = (seed % 10000) / 10000 * totalWeight;
+            
+            let cumulativeWeight = 0;
+            for (const teenieping of teeniepiengPool) {
+                cumulativeWeight += teenieping.weight;
+                if (random <= cumulativeWeight) {
+                    return teenieping.name;
+                }
+            }
+            
+            return teeniepiengPool[0].name;
+        }
+        
+        // 티니핑 찾기
+        function findTeenieping() {
+            const nameInput = document.getElementById('nameInput');
+            const name = nameInput.value.trim();
+            
+            if (!name) {
+                alert('이름을 입력해주세요! 🌟');
+                return;
+            }
+            
+            // 음성 정지
+            if (isPlaying) {
+                window.speechSynthesis.cancel();
+                isPlaying = false;
+                updateVoiceButton();
+            }
+            
+            // UI 업데이트
+            document.getElementById('loading').classList.add('active');
+            document.getElementById('result').classList.remove('active');
+            
+            // 로딩 애니메이션
+            setTimeout(() => {
+                const selectedName = selectRandomTeenieping(name);
+                const teenieping = teeniepiengData[selectedName];
+                
+                // 랜덤 스토리 선택
+                const randomStory = teenieping.storyTemplates[
+                    Math.floor(Math.random() * teenieping.storyTemplates.length)
+                ].replace(/{name}/g, name);
+                
+                // UI 업데이트
+                const imageContainer = document.getElementById('teeniepiengImageContainer');
+                const avatar = document.getElementById('teeniepiengAvatar');
+                
+                imageContainer.style.background = teenieping.color;
+                avatar.textContent = teenieping.emoji;
+                
+                document.getElementById('teeniepiengName').textContent = selectedName;
+                document.getElementById('teeniepiengType').textContent = `${teenieping.type}의 티니핑`;
+                document.getElementById('teeniepiengDescription').textContent = teenieping.description;
+                document.getElementById('storyContent').textContent = randomStory;
+                
+                document.getElementById('loading').classList.remove('active');
+                document.getElementById('result').classList.add('active');
+            }, 1500);
+        }
+        
+        // TTS 음성 읽기
+        function speakText(text) {
+            if (!('speechSynthesis' in window)) {
+                alert('죄송해요! 이 브라우저는 음성 기능을 지원하지 않아요. 😢\n\nChrome, Edge, Safari 브라우저를 사용해주세요!');
+                return false;
+            }
+            
+            if (currentSpeech) {
+                window.speechSynthesis.cancel();
+            }
+            
+            currentSpeech = new SpeechSynthesisUtterance(text);
+            currentSpeech.lang = 'ko-KR';
+            currentSpeech.rate = 0.9;
+            currentSpeech.pitch = 1.2;
+            currentSpeech.volume = 1;
+            
+            const voices = window.speechSynthesis.getVoices();
+            const koreanVoice = voices.find(voice => 
+                voice.lang.includes('ko') || voice.lang.includes('KR')
+            );
+            if (koreanVoice) {
+                currentSpeech.voice = koreanVoice;
+            }
+            
+            currentSpeech.onstart = function() {
+                isPlaying = true;
+                updateVoiceButton();
+            };
+            
+            currentSpeech.onend = function() {
+                isPlaying = false;
+                currentSpeech = null;
+                updateVoiceButton();
+            };
+            
+            currentSpeech.onerror = function(event) {
+                console.error('TTS Error:', event);
+                isPlaying = false;
+                currentSpeech = null;
+                updateVoiceButton();
+            };
+            
+            window.speechSynthesis.speak(currentSpeech);
+            return true;
+        }
+        
+        // 음성 버튼 토글
+        function toggleVoice() {
+            if (isPlaying) {
+                window.speechSynthesis.cancel();
+                isPlaying = false;
+                currentSpeech = null;
+                updateVoiceButton();
+            } else {
+                const name = document.getElementById('nameInput').value.trim();
+                const teeniepiengName = document.getElementById('teeniepiengName').textContent;
+                const teeniepiengType = document.getElementById('teeniepiengType').textContent;
+                const description = document.getElementById('teeniepiengDescription').textContent;
+                const story = document.getElementById('storyContent').textContent;
+                
+                const textToSpeak = `
+                    ${name}와 어울리는 티니핑은 바로, ${teeniepiengName}!
+                    ${teeniepiengType}입니다.
+                    
+                    ${description}
+                    
+                    우정 이야기를 들려줄게요.
+                    ${story}
+                `;
+                
+                speakText(textToSpeak);
+            }
+        }
+        
+        // 음성 버튼 상태 업데이트
+        function updateVoiceButton() {
+            const button = document.getElementById('voiceButton');
+            if (isPlaying) {
+                button.classList.add('playing');
+                button.innerHTML = '<span class="speaker-icon">⏸️</span> 정지하기';
+            } else {
+                button.classList.remove('playing');
+                button.innerHTML = '<span class="speaker-icon">🔊</span> 소리로 듣기!';
+            }
+        }
+        
+        // 페이지 리셋
+        function resetPage() {
+            if (isPlaying) {
+                window.speechSynthesis.cancel();
+                isPlaying = false;
+                currentSpeech = null;
+                updateVoiceButton();
+            }
+            
+            document.getElementById('nameInput').value = '';
+            document.getElementById('result').classList.remove('active');
+            document.getElementById('nameInput').focus();
+        }
+        
+        // 공유 기능
+        function shareResult() {
+            const name = document.getElementById('nameInput').value.trim();
+            const teeniepiengName = document.getElementById('teeniepiengName').textContent;
+            
+            const shareText = `${name}와 어울리는 티니핑은 ${teeniepiengName}! 🎀 나도 찾아보기 👉`;
+            const shareUrl = window.location.href;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: '나와 어울리는 티니핑 찾기!',
+                    text: shareText,
+                    url: shareUrl
+                }).catch(() => {});
+            } else {
+                const tempInput = document.createElement('input');
+                tempInput.value = `${shareText} ${shareUrl}`;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                alert('공유 링크가 복사되었어요! 📋');
+            }
+        }
+        
+        // 티니핑 도감
+        function showAllTeenieping() {
+            const allNames = Object.keys(teeniepiengData).join(', ');
+            alert(`총 ${Object.keys(teeniepiengData).length}개의 티니핑이 있어요!\n\n${allNames}\n\n이름을 바꿔가며 다양한 티니핑을 만나보세요! 🎀`);
+        }
+        
+        // 페이지 로드 시 음성 목록 로드
+        window.addEventListener('load', function() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.getVoices();
+                window.speechSynthesis.onvoiceschanged = function() {
+                    window.speechSynthesis.getVoices();
+                };
+            }
+        });
+    </script>
+</body>
+</html>
